@@ -1,0 +1,7 @@
+storage/*.pdf
+storage/*.json
+storage/samples/*
+!storage/samples/.gitkeep
+.venv/
+__pycache__/
+.DS_Store

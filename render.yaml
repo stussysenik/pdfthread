@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: pdfthread
+    env: php
+    buildCommand: ""
+    startCommand: "php -S 0.0.0.0:$PORT -t public"
+    envVars:
+      - key: EXTRACT_URL
+        value: http://pdfthread-extract:8000
+  - type: web
+    name: pdfthread-extract
+    env: docker
+    dockerfilePath: ./extract/Dockerfile
