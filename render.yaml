@@ -1,13 +1,22 @@
+# PDFThread — Render Blueprint.
+# Free tier = one web service. The pure-PHP extraction path in app/extract.php
+# runs here with no extra process. The Python microservice (extract/) is the
+# upgrade: uncomment the second service + set EXTRACT_URL when you go paid/pro.
 services:
   - type: web
     name: pdfthread
     env: php
     buildCommand: ""
     startCommand: "php -S 0.0.0.0:$PORT -t public"
+    plan: free
     envVars:
+      - key: PHP_VERSION
+        value: 8.3
       - key: EXTRACT_URL
-        value: http://pdfthread-extract:8000
-  - type: web
-    name: pdfthread-extract
-    env: docker
-    dockerfilePath: ./extract/Dockerfile
+        value: ""   # empty → pure-PHP fallback. Set to the Python service URL to upgrade.
+# --- pro upgrade: uncomment below --------------------------------------------
+#  - type: web
+#    name: pdfthread-extract
+#    env: docker
+#    dockerfilePath: ./extract/Dockerfile
+#    plan: starter

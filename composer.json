@@ -1,0 +1,16 @@
+{
+  "name": "pdfthread/app",
+  "description": "Turn PDFs into clean data — bank→CSV, invoice→row, contract→PDF.",
+  "require": {
+    "php": ">=8.3"
+  },
+  "require-dev": {},
+  "scripts": {
+    "start": "php -S 0.0.0.0:8080 -t public",
+    "test": "php tests/convert_test.php"
+  },
+  "config": {
+    "optimize-autoloader": false
+  },
+  "minimum-stability": "stable"
+}
