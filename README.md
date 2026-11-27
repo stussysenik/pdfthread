@@ -1,35 +1,26 @@
 # PDFThread
 
-Turn PDFs into clean data. Three boring, high-intent B2B micro-tools on one micro-kernel:
+PHP micro-kernel serving three PDF-to-data tools: statements to CSV, invoices to rows, contracts to finished PDFs.
 
-1. **Bank statement → CSV** — upload a PDF, get Date/Description/Amount/Balance rows.
-2. **Invoice → row** — extract total, tax, vendor, date; push to a sheet.
-3. **Contract → PDF** — fill a form, get a branded un-editable PDF.
+**Reviewed 2026-11-27** · 2026-08-19 → 2026-08-19 · 3 commits
 
-## Stack
+- **What it is** — Vanilla PHP front controller with Alpine and jQuery UI, plus a Python FastAPI and pdfplumber extraction bridge.
+- **Focus** — Three high-intent B2B jobs on one roughly 200-line core, with no framework overhead.
+- **Learning outcome** — Upload a PDF and get Date, Description, Amount and Balance rows or an invoice row pushed to a sheet.
+- **Innovation** — The bank parser anchors on dates and splits positioned PDF text, surviving layouts that break naive extraction.
+- **Build** — one-day build, 3 commits
 
-- **PHP 8** micro-kernel — front controller, no framework, ~200 LOC app core.
-- **Alpine.js + jQuery** — dynamic drag-drop UI, live progress, tabbed product switch.
-- **Python (FastAPI + pdfplumber)** — extraction microservice.
-- **Render** free deploy — PHP + Docker side-by-side, custom domain + HTTPS.
+## Screenshots / evidence
 
-## Run it
+No captured visual surface — no screenshots committed.
+
+## Run
 
 ```bash
-# App
 php -S localhost:8000 -t public
-
-# Extraction service (separate terminal)
 cd extract && pip install -r requirements.txt && uvicorn service:app --port 8000
 ```
 
-Set `EXTRACT_URL` to point the bridge at the Python service.
+## Details
 
-## Deploy
-
-Push to a private GitHub repo → connect on [Render](https://render.com) → auto-deploy on push.
-Free tier. Add `pdfthread.com` as a custom domain when claimed.
-
-## Repo → live
-
-Private repo. Deploy link lives here once first push lands.
+Point `EXTRACT_URL` at the Python service. Render's free tier hosts PHP and Docker side by side; the custom domain is claimed after the first push.
